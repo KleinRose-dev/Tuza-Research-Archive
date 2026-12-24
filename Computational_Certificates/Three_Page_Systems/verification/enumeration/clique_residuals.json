@@ -1,0 +1,46 @@
+{
+  "python": "3.14.2",
+  "command": "python -B 03_Source_Code/generate_candidates.py",
+  "counts": {
+    "matching": {
+      "tips": 729,
+      "valid_tips": 259,
+      "masks": 21350,
+      "supported": 9028,
+      "retained": 9028,
+      "cover3": 8179,
+      "star_pack3": 837,
+      "two_triangles": 12
+    },
+    "path-plus-edge": {
+      "tips": 512,
+      "valid_tips": 90,
+      "masks": 1212,
+      "supported": 78,
+      "retained": 78,
+      "cover3": 78,
+      "star_pack3": 0,
+      "two_triangles": 0
+    },
+    "path": {
+      "tips": 343,
+      "valid_tips": 24,
+      "masks": 312,
+      "supported": 54,
+      "retained": 54,
+      "cover3": 54,
+      "star_pack3": 0,
+      "two_triangles": 0
+    },
+    "star": {
+      "tips": 343,
+      "valid_tips": 6,
+      "masks": 48,
+      "supported": 0,
+      "retained": 0,
+      "cover3": 0,
+      "star_pack3": 0,
+      "two_triangles": 0
+    }
+  }
+}

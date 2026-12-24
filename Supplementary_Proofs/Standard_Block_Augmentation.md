@@ -1,0 +1,29 @@
+# Standard block augmentation
+
+Suppose (H) is a subgraph of (G), and its triangles are exactly the faces of edge-disjoint physical (K_4) and (K_5) blocks. Regard edges of (H) lying in no old triangle as unallocated physical edges, purchased separately if needed. Let (mathcal N) be the new triangles. A new triangle uses at most one edge of any old block, since any two edges in the block determine three vertices already in a clique. For an edge-disjoint (Qsubseteqmathcal N), let (B_C(Q)=E(C)cap E(Q)) for each old block. Then
+\[
+\nu(G)-\nu(H)=\max_Q\left(|Q|-\sum_C[\nu(C)-\nu(C-B_C(Q))]\right).
+\]
+Fixing (Q) permits all old packings to be taken independently in exactly the displayed physical deletions. Conversely, decompose any packing by its new triangles and its choices in the old blocks. The formula handles the empty packing and arbitrary numbers of new edges. To cover, buy some unallocated physical edges (X) and require old purchases (B_C) in each block, so that (X\cup\bigcup_C B_C) hits every new triangle. The additional cost is exactly
+\[
+\min_{X,(B_C)}\left(|X|+\sum_C\bigl[|B_C|+\tau(C-B_C)-\tau(C)\bigr]\right),
+\]
+with the minimum taken over the stated feasible requests. The residual cover of each physical block can be purchased in addition to its required edges. Conversely every optimum cover specifies feasible required edges by taking its old part in full. This establishes exactness in both directions and allows triangles using old non-support edges.
+
+## Minimal local packing and covering obstructions
+
+- In (K_4), a set is avoidable at full packing rank exactly when it is contained in a three-edge star. The packing of one face leaves exactly such a star. The inclusion-minimal forbidden sets are two opposite edges or a triangle. Every two incident edges lie in a star, and a pairwise intersecting triple is a star or triangle. Four edges contain an opposite pair.
+- In (K_5), an avoidable set is contained in a four-cycle: two packed faces share a vertex and leave exactly a four-cycle, and specifying a four-cycle gives such a packing. The minimal forbidden triples are a triangle, a three-edge star, and a two-edge path with a disjoint edge. Every pair embeds in a four-cycle. The only other possible triple on at most five vertices is a three-edge path, which embeds in a four-cycle. If at least four edges avoid all forbidden triples, maximum degree is two and there is no triangle. Apart from the four-cycle, this forces a four-edge path as a subgraph, which contains a two-edge path and a disjoint edge. Thus there is no other inclusion-minimal obstruction.
+- A minimum (K_4) cover is an opposite edge pair, so its minimal pinning obstruction is an adjacent pair. A minimum (K_5) cover is the union of a triangle and a disjoint edge, since its complement attains the six-edge maximum of a triangle-free graph on five vertices. Such a complement must be (K_{2,3}): a vertex of degree at least three has independent neighbours, and six edges force degree three and both vertices in the smaller side to meet all three neighbours. A request embeds in a triangle plus a disjoint edge precisely when it contains no three-edge star or three-edge path. Indeed its components then have at most three vertices and may be placed in parts of sizes three and two.
+
+The avoidable sets need not form a matroid. In (K_4), take the two-edge star (01,02) and the three-edge star (01,12,13). Neither of the latter star's additional edges extends the former: they respectively create a triangle and an opposite pair. In (K_5), the path (01,12,23) is extendible to an avoidable four-edge set only by (03), which is not in the cycle (01,12,24,04). These examples become real requests by attaching a fresh degree-two tip to each specified old edge. The new triangles are pairwise disjoint in edges and their compatibility with an old maximum packing is exactly the old avoidance question.
+
+## Two augmentation bounds with explicit scope
+
+Let (ho) be the largest edge-disjoint family of new triangles, and let (m_Tin{0,1,2}) count the old block edges in a new triangle (T). Choose independently uniform relabelings of a fixed maximum packing in each old block. A specified edge is unused with probability (1/2) in (K_4) and (2/5) in (K_5). The distinct old sides of one new triangle are in distinct blocks. Linearity of expectation therefore guarantees
+\[
+\nu(G)-\nu(H)\ge \sum_{T\in Q}(2/5)^{m_T}\ge (4/25)|Q|
+\]
+for every fixed packing (Q) of new triangles. This gives (ho\le12) when the increase is two. The rank statement alone puts no bound on the total number of new triangles or on the number of touched blocks.
+
+For a cover certificate, mark each unallocated edge by itself, every (K_4) edge by its opposite pair, and every (K_5) edge by itself. Suppose every new triangle has at least one old-block edge, and there is an inclusion-maximal family of new triangles with disjoint marks having size at most two and making at most one request per (K_4). Buy all unallocated edges of that family, at most four, and fit the old requests into old minimum covers. This is possible by the local pinning facts: at most one opposite pair is requested in a (K_4), and at most two physical edges in a (K_5). Every other new triangle shares a purchased mark with the family by maximality. Hence the cover increase is at most four in this regime. In particular this applies if all old blocks are (K_5), the old-block edges touched in every block are contained in one four-cycle, every new triangle has an old-block edge, and the packing increase is two. All marked-edge packings are then ordinary physical packings that can be appended simultaneously by the four-cycle avoidance fact, so a maximal such family has size at most two. The unrestricted double augmentation conclusion does not follow.

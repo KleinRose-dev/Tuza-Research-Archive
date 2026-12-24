@@ -1,0 +1,52 @@
+# Private edges, forced matchings, and restoration
+
+An edge is private to a triangle in a graph if it belongs to just that triangle. Suppose every triangle of a graph \(H\) has at least one private edge. Construct a graph \(J\) as follows. The resources belonging to at least two triangles are vertices of \(J\). Each triangle gives an edge of \(J\) whose endpoints are its shared resources, supplemented with distinct new dummy vertices until it has two endpoints. Each dummy belongs to just one auxiliary edge. This gives a simple graph: no two distinct triangles in a simple graph share two physical edges, and dummies are not reused.
+
+Write \(\mu(J)\) for maximum matching size and \(\tau_v(J)\) for minimum vertex-cover size. Then
+\[
+\nu(H)=\mu(J),\qquad \tau(H)=\tau_v(J).
+\]
+Packing is exact because triangles intersect in a physical edge exactly when the corresponding auxiliary edges share a shared-resource endpoint. From a vertex cover of \(J\), buy the physical shared resources selected, and for each selected dummy buy any private edge of its triangle. Conversely a physical cover buys some shared resources and private edges. Keep the shared-resource vertices and for each bought private edge choose one endpoint of its auxiliary edge. Ignore triangle-free purchased edges. This covers \(J\) with no increase in size. A shared physical edge is forced into every maximum packing precisely when its auxiliary vertex is matched in every maximum matching. A private edge is forced precisely when its auxiliary edge belongs to every maximum matching. Here forced means the resource is used by all maximum packings, not just by one.
+
+### No positive tight graph in this class
+
+If \(H\) has a triangle and every triangle has a private edge, then
+\[
+\tau(H)\le 2\nu(H)-1.
+\]
+
+First consider any graph \(J\) with \(\tau_v(J)=2\mu(J)\). No vertex can be matched in every maximum matching. To see this, choose a maximum matching \(M\) matching such a vertex \(v\) to \(w\). No \(M\)-unmatched vertex is adjacent to \(w\), since substituting that edge for \(vw\) would expose \(v\). The matched vertices other than \(w\) cover \(J\): the unmatched vertices are independent, and \(w\) has no edges to them. This saves one, a contradiction. Apply the [Gallai–Edmonds structure theorem](https://courses.grainger.illinois.edu/cs586/sp2022/main.pdf#page=109) in the case where every vertex can be exposed. Each connected component is factor-critical, so \(2\mu(J_i)=|V(J_i)|-1\). Vertex cover and matching are additive, and \(\tau_v(J_i)\le2\mu(J_i)\) in each component by buying the endpoints of a maximum matching. Hence equality globally forces \(\tau_v(J_i)=|V(J_i)|-1\) in each. This means each component is an odd complete graph, allowing an isolated vertex.
+
+In the auxiliary graph of \(H\), such a component of order at least three has no dummy vertex. Its vertices are physical graph edges which are pairwise incident. Any such family is either a star or the three edges of a triangle: take two incident edges \(va,vb\); any member not using \(v\) must be \(ab\), and no fourth distinct edge can meet all three. The triangle case is impossible as a clique of auxiliary vertices, because the same physical triangle cannot generate three auxiliary edges and cannot have all three resources shared. In the star case, any three star leaves \(a,b,c\) induce a triangle: adjacency of the star resources forces all the edges \(ab,bc,ca\). Each of \(ab,bc,ca\) then belongs to at least two triangles, its star triangle and \(abc\), contradicting the private-edge assumption on \(abc\). Thus the only permitted odd complete components are isolated vertices. Since \(H\) has a triangle, \(J\) has an edge. Equality is impossible.
+
+### Exact near-tight forced-edge structure in a matching graph
+
+Suppose a simple graph \(J\) has \(\tau_v(J)=2m-1\), where \(m=\mu(J)\), and an edge \(xy\) belongs to every maximum matching. Then \(xy\) is the only such edge, and \(x,y\) are exactly the vertices matched in every maximum matching.
+
+Choose a maximum matching \(M\) and let \(U\) be its unmatched vertices. The vertices \(x,y\) have no neighbours in \(U\), since otherwise one could replace \(xy\). Let \(W\) be the vertices matched by \(M\) with no neighbour in \(U\). This is a clique: omitting any nonadjacent pair of \(W\) from the matched vertices gives a cover of size \(2m-2\), as \(U\) is independent. Suppose a vertex \(v\notin\{x,y\}\) is always matched and let \(w\) be its mate in \(M\). Then \(w\in W\), since otherwise one could rematch \(w\) to an unmatched vertex and expose \(v\). If \(v\in W\), replace \(xy,vw\) by \(xv,yw\). If \(v\notin W\), choose \(u\in U\) adjacent to \(v\), and replace \(xy,vw\) by \(xw,vu\). Both replacements have full rank and avoid \(xy\). This contradiction proves the assertion. A second forced edge would have both endpoints in \(\{x,y\}\), which is impossible in a simple graph.
+
+One further elementary matching fact is useful. If \(Z\) consists of vertices matched in every maximum matching, then deleting \(Z\) costs at least \(\lceil |Z|/2\rceil\) matching edges. Start from a maximum matching in \(J-Z\) and augment to a maximum matching of \(J\). A shortest alternating augmenting path exists at each step by comparison with a maximum matching, and makes only its two endpoints newly matched. The vertices of \(Z\) all start unmatched and must all be matched at the end. This proves the bound, including \(Z=\varnothing\).
+
+## Three-edge gluing with a private-edge side
+
+In the three-edge interface setting with at most three shared edges, if either side has a private edge in each of its own triangles, then \(G\) satisfies Tuza.
+
+Only the exact exceptional pair needs attention. If the private-edge side is \(A\), the hypothesis \(r_A\ge1\) follows from losing one under deleting \(S\). The preceding strict inequality contradicts \(\tau(A)=2r_A\).
+
+If the private-edge side is \(B\), apply the auxiliary graph with \(\tau_v(J)=2r_B-1\). Every physical edge of \(S\) is forced, and deleting the three costs just one. If none is private, they are three distinct always-matched auxiliary vertices. Their physical deletion is precisely deletion of those three vertices in the matching model, since exactly the incident auxiliary edges correspond to triangles that disappear. This costs at least two by the matching fact, a contradiction. If a member of \(S\) is private, its auxiliary edge is forced. By the near-tight structure theorem this is the only forced auxiliary edge, and the only always-matched auxiliary vertices are its endpoints. Therefore the only forced physical edges of \(B\) are exactly the three edges of the triangle giving that auxiliary edge. All three are forced because the auxiliary edge occurs in every maximum matching. Thus \(S\) is a triangle. This case is excluded by the shared-triangle theorem, or directly because a minimum cover of \(A\) cannot avoid a triangle contained in \(A\).
+
+This argument also applies when all triangles of one side have a common vertex: the side of each such triangle opposite that vertex is private. The new class includes nontriangle interfaces and arbitrary vertex counts and packing ranks. It gives an interface reduction for minimal strict graphs. It does not show that such a side must exist in a general strict graph.
+
+## A single fractional unit
+
+to one residual triangle component
+
+Suppose G is edge-minimal strict and an optimum fractional cover has exactly one unit edge e=uv. Write R=G-e and k=ν(G). The deletion inequality gives ν(R)=k and τ(R)=2k. Partition the triangles of R into components under edge-sharing chains. Their physical supports are edge-disjoint, and taking the graph on each edge support introduces no additional triangle, since such a triangle shares an edge with the component. Both parameters add, and every support satisfies Tuza by minimality, so each support is tight. Deleting one edge in a tight support preserves rank: a loss of one would allow a residual cover plus that edge at cost smaller than its old optimum.
+
+For each triangle uvw containing e, the edges uw,vw must both belong to the same residual triangle component. Otherwise pick full-rank packings in separate components avoiding one edge each, or ignore an edge outside the residual triangle support. Their union could append uvw. Each residual triangle lies on a single positive-support vertex component by the unit decomposition, so the ends u,v and every such w are in the same positive-support component. Any other positive-support component is triangle-disconnected from these triangles and can be separated by additivity, contrary to strict minimality. Thus the positive-support vertex graph of R is connected after ignoring isolated vertices.
+
+Each pair {uw,vw} also belongs to some minimum cover of R. Deleting it must lose at least one, or uvw appends. It cannot lose two because adding both edges to a residual cover would cost less than 2k. Therefore it loses exactly one, and restoring the pair to a residual cover attains 2k. The unresolved point is choosing one minimum cover hitting at least one edge of every such pair. If there are exactly two e-triangles and deleting the union of their four distinct sides loses at least two, a residual cover plus all four sides gives an actual cover of G of size at most 2k. In that two-page case only rank loss one on the union can block this purchase.
+
+## A sufficient residual-slack criterion
+
+Each triangle of \(R\) has at least two positive resources, as it uses no unit resource, and hence has at most one zero edge. Only that zero edge can meet a positive-weight boundary triangle. Its total boundary load is at most one, so \(q_y(P)\le r\) for every maximum \(P\). Consequently if \(\sigma\ge r\), restoration always succeeds. If \(\sigma=r-1\), it still succeeds if \(p-\sigma\) is even. If this difference is odd, it suffices that some positive-weight triangle of the restricted dual extends to a maximum packing of \(R\): choose a maximum packing containing it. Any zero edge in that triangle has positive residual load, hence strictly less than one boundary load, and if there is no zero edge the triangle contributes nothing to boundary blockage. Thus \(q_y(P)<r=\sigma+1\), as needed. This deduction imposes no bound on the gap or on the number of boundary triangles. It does not assert that every optimal fractional packing has such an extendable positive triangle.

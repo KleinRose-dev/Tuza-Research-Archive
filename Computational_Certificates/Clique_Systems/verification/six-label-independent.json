@@ -1,0 +1,40 @@
+{
+  "common": {
+    "four_page_gap_zero_deletions": 945,
+    "gap_0": 32584,
+    "gap_1": 183,
+    "gap_2": 1,
+    "gap_at_most_one_with_triangles": 26978,
+    "graphs": 32768,
+    "nonempty_triangles": 26979,
+    "positive_tight": 726,
+    "tight_three_page_gap_zero": 360
+  },
+  "details": {
+    "compensation_verified": 26978,
+    "smallest_numeric_size_1": 25655,
+    "smallest_numeric_size_2": 1287,
+    "smallest_numeric_size_3": 36
+  },
+  "first": {
+    "1": {
+      "deletion": 1,
+      "mask": 35,
+      "rank_loss": 1
+    },
+    "2": {
+      "deletion": 513,
+      "mask": 615,
+      "rank_loss": 1
+    },
+    "3": {
+      "deletion": 7,
+      "mask": 5871,
+      "rank_loss": 1
+    },
+    "three_page": {
+      "mask": 5871,
+      "spine": 1
+    }
+  }
+}

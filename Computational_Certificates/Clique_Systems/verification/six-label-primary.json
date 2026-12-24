@@ -1,0 +1,20 @@
+{
+  "common": {
+    "four_page_gap_zero_deletions": 945,
+    "gap_0": 32584,
+    "gap_1": 183,
+    "gap_2": 1,
+    "gap_at_most_one_with_triangles": 26978,
+    "graphs": 32768,
+    "nonempty_triangles": 26979,
+    "positive_tight": 726,
+    "tight_three_page_gap_zero": 360
+  },
+  "details": {},
+  "first": {
+    "three_page": {
+      "mask": 5871,
+      "spine": 1
+    }
+  }
+}

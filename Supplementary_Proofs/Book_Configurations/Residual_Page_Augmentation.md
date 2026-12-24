@@ -1,0 +1,26 @@
+# Using a simultaneous eight-triangle residual packing
+
+**Scope.** This chapter concerns the specified maximum-packing profile. A claim requiring a finite case table is conditional on the stated finite inputs, unless a replay is identified in the reproduction guide. No claim in this chapter is a premise for the unrestricted deductions of the manuscript.
+
+
+Consider the four-book common-vertex profile with opposite spines, and take eight edge-disjoint triangles \(R\) from a single residual obtained by deleting all standard payments and all four spines. There are \(g\) original standard roots and \(k=g+9\). Each member of \(R\) uses at least one short edge. Retain the original standard roots as available replacements, and treat all four sets of private pages as available choices. This note concerns this actual family of triangles, with all conflicts tested on physical edges.
+
+For \(U\subseteq R\), let \(q(U)\) count original standard roots sharing an edge with a triangle of \(U\). Let \(b(U)\) count books for which **every** private page intersects a triangle of \(U\). Then the greatest size of a packing that uses only triangles from \(R\), original standard roots and old private pages of the four books is exactly
+\[
+g+4+\max_{U\subseteq R}\bigl(|U|-q(U)-b(U)\bigr).
+\]
+Indeed, after fixing the intersection \(U\) with \(R\), keep all compatible standard roots and choose one compatible page independently in each book where this is possible. The pages of different books are mutually compatible. To verify this, a tip cannot be a leaf of another book since a free edge between leaves of distinct books completes an inadmissible good-only crossing through the common vertex. Within a book all pages share its spine, so at most one can be selected. Every old private page avoids every original standard root. Thus the displayed choices are simultaneous. If a residual triangle equals one of the available standard roots or book pages, this argument would require partitioning the families first. Here equality is impossible because a residual triangle meets a short edge, whereas neither a standard root nor any of these pages does.
+
+In particular a value at least six gives at least \(g+10\) actual edge-disjoint triangles. One can compute the maximum by checking at most 256 subsets of the same \(R\). This test can retain residual triangles that touch standard roots, rather than requiring them to be mutually compatible with all four pages and all \(g\) standard roots.
+
+## A direct compensation when blocking demands are concentrated
+
+For the full eight-triangle packing \(R\), pick any two distinct pages per book. Count a blocked page only once even if both of its free edges are used. Let \(p\) be the number of these eight picked pages that meet \(R\). If \(q(R)+\lfloor p/2\rfloor\le2\), then Tuza's inequality holds in this profile: append all compatible standard roots and a compatible picked page in each book with at least one. Each book unable to supply a picked page accounts for two distinct blocked pages. Therefore these eight residual triangles extend to at least \(g+8+4-q(R)-\lfloor p/2\rfloor\ge g+10\) triangles, contradicting the maximality of the original packing. This is an augmentation construction and counts all physical edge overlap.
+
+The geometry also restricts which residual triangles can create double blocking. A residual triangle cannot meet a private page on its spine, since every spine was deleted. It cannot use both of one page's free edges, since the joining edge would be the deleted spine. If it uses free edges of two distinct pages of the same book, their shared vertex must be their common spine endpoint, and the third side must join their tips and be a short edge. If it meets pages of distinct books, the shared vertex of the two free sides must be their common tip. This is because the two spines have distinct leaves and no opposite book leaf can be a private tip. The third side then joins two leaves of distinct books and is the short edge. In either case a double blocker has just its two free page sides and one packed short edge, so cannot also touch an original standard root.
+
+In the target profile every short edge has at least one book leaf as endpoint. Since every private tip is outside the leaves, the same-book case just described is impossible. Thus a residual triangle blocks at most one page in each book. If it blocks two pages at all, it has their common tip and a leaf-to-leaf short edge, and it touches no standard root. These claims hold for all private pages, not only for the eight used in the sufficient bound.
+
+## What is still required
+
+The subset test is exact for these replacements, and gives a packing whenever it passes. The residual lower bound by itself does not show it passes. The first missing step is to find a permissible simultaneous standard payment and an eight-triangle packing in its residual for which some subset satisfies the test, or to show that an obstruction gives a different exchange or a cover within \(2k\). In particular one must account for the standard roots touched by \(R\): eight residual triangles and two compatible book pages are not already an augmentation unless the standard roots can also be restored. The test does not assume that restoration by separately chosen local packings is compatible.
